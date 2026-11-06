@@ -4,7 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f751072-0c93-4969-bc69-6d570b3aded3" name="Changes" comment="chapa integration" />
+    <list default="true" id="6f751072-0c93-4969-bc69-6d570b3aded3" name="Changes" comment="chapa integration">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Config/ResilienceConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/BankVerificationTestController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/BankVerifyRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/BankVerifyResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/VerificationResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/BankVerificationClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MockBankVerificationClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/ResilientVerificationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/ChessApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/ChessApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/ChessApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/ChessApplication.class" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -34,12 +49,12 @@
     &quot;assignee&quot;: &quot;biruk24&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/REDRAGO14/chess.com.git&quot;,
-    &quot;accountId&quot;: &quot;da648e9d-c97d-47fb-a149-fce25e703a50&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/REDRAGO14/chess.com.git",
+    "accountId": "da648e9d-c97d-47fb-a149-fce25e703a50"
   }
-}</component>
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -57,31 +72,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JUnit.ChessApplicationTests.executor": "Run",
-    "JUnit.MoveServiceTest.executor": "Run",
-    "JUnit.MoveServiceTest.illegalPawnJumpIsRejected.executor": "Debug",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.ChessApplication.executor": "Run",
-    "Spring Boot.Unnamed.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "nodejs_package_manager_path": "npm"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JUnit.ChessApplicationTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.MoveServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.MoveServiceTest.illegalPawnJumpIsRejected.executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.ChessApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Biruk&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="com.game.chess" />
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.Unnamed">
+  <component name="RunManager">
     <configuration name="MoveServiceTest.illegalPawnJumpIsRejected" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="chess" />
       <extension name="coverage">
@@ -264,77 +279,13 @@
     </task>
     <task id="LOCAL-00017" summary="chapa integration">
       <option name="closed" value="true" />
-      <created>1793912665017</created>
+      <created>1793901714140</created>
       <option name="number" value="00017" />
       <option name="presentableId" value="LOCAL-00017" />
       <option name="project" value="LOCAL" />
-      <updated>1793912665017</updated>
+      <updated>1793901714140</updated>
     </task>
-    <task id="LOCAL-00018" summary="chapa integration">
-      <option name="closed" value="true" />
-      <created>1793913615280</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1793913615280</updated>
-    </task>
-    <task id="LOCAL-00019" summary="feat(deposit): add ManualDeposit entity, DepositStatus enum, and repository">
-      <option name="closed" value="true" />
-      <created>1793964352785</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964352785</updated>
-    </task>
-    <task id="LOCAL-00020" summary="feat(deposit): add ManualDepositRequest and ManualDepositResponse DTOs">
-      <option name="closed" value="true" />
-      <created>1793964365389</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964365389</updated>
-    </task>
-    <task id="LOCAL-00021" summary="feat(upload): implement SecureUploadService with magic bytes and path traversal defense">
-      <option name="closed" value="true" />
-      <created>1793964383403</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964383403</updated>
-    </task>
-    <task id="LOCAL-00022" summary="feat(exception): add DepositNotFoundException and map to GlobalExceptionHandler">
-      <option name="closed" value="true" />
-      <created>1793964405145</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964405145</updated>
-    </task>
-    <task id="LOCAL-00023" summary="feat(deposit): implement ManualDepositService and user DepositController">
-      <option name="closed" value="true" />
-      <created>1793964482858</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964482858</updated>
-    </task>
-    <task id="LOCAL-00024" summary="feat(security):protect admin endpoints">
-      <option name="closed" value="true" />
-      <created>1793964514434</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964514434</updated>
-    </task>
-    <task id="LOCAL-00025" summary="feat(admin): implement AdminDepositService and AdminDepositController">
-      <option name="closed" value="true" />
-      <created>1793964526239</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1793964526239</updated>
-    </task>
-    <option name="localTasksCounter" value="26" />
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -360,14 +311,7 @@
     <MESSAGE value="code that pass all test case" />
     <MESSAGE value="fully working code till week 3 day 4 task" />
     <MESSAGE value="chapa integration" />
-    <MESSAGE value="feat(deposit): add ManualDeposit entity, DepositStatus enum, and repository" />
-    <MESSAGE value="feat(deposit): add ManualDepositRequest and ManualDepositResponse DTOs" />
-    <MESSAGE value="feat(upload): implement SecureUploadService with magic bytes and path traversal defense" />
-    <MESSAGE value="feat(exception): add DepositNotFoundException and map to GlobalExceptionHandler" />
-    <MESSAGE value="feat(deposit): implement ManualDepositService and user DepositController" />
-    <MESSAGE value="feat(security):protect admin endpoints" />
-    <MESSAGE value="feat(admin): implement AdminDepositService and AdminDepositController" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(admin): implement AdminDepositService and AdminDepositController" />
+    <option name="LAST_COMMIT_MESSAGE" value="chapa integration" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
