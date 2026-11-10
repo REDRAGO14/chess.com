@@ -1,6 +1,7 @@
 package com.game.chess.Service;
 
 import com.game.chess.Exception.PaymentNotFoundException;
+import com.game.chess.Model.PaymentMethod;
 import com.game.chess.Model.PaymentStatus;
 import com.game.chess.Model.PaymentTransaction;
 import com.game.chess.Repository.PaymentTransactionRepository;
@@ -18,27 +19,58 @@ public class PaymentSettlementService {
     private final WalletService walletService;
 
     @Transactional
-    public void settle(String txRef, BigDecimal paidAmount, String paidCurrency) {
+    public void settle(
+            String txRef,
+            BigDecimal paidAmount,
+            String paidCurrency
+    ) {
 
-        PaymentTransaction tx = paymentRepository.findByTxRefForUpdate(txRef)     // row lock
-                .orElseThrow(() -> new PaymentNotFoundException("Unknown payment " + txRef));
+        // Lock the transaction to prevent duplicate settlement.
+        PaymentTransaction tx = paymentRepository.findByTxRefForUpdate(txRef)
+                .orElseThrow(() ->
+                        new PaymentNotFoundException("Unknown payment " + txRef)
+                );
 
-        if (tx.getStatus() != PaymentStatus.PENDING) return;
+        // Never settle an already processed transaction.
+        if (tx.getStatus() != PaymentStatus.PENDING) {
+            return;
+        }
 
-        boolean amountOk = paidAmount != null && paidAmount.compareTo(tx.getAmount()) == 0;
-        boolean currencyOk = paidCurrency == null || paidCurrency.equalsIgnoreCase(tx.getCurrency());
+        // Validate payment amount.
+        boolean amountOk = paidAmount != null
+                && paidAmount.compareTo(tx.getAmount()) == 0;
+
+        // Preserve the existing Chapa currency behavior.
+        boolean currencyOk = paidCurrency == null
+                || paidCurrency.equalsIgnoreCase(tx.getCurrency());
+
         if (!amountOk || !currencyOk) {
             tx.setStatus(PaymentStatus.FAILED);
             paymentRepository.save(tx);
             return;
         }
 
+        // Determine which payment provider initiated the transaction.
+        PaymentMethod method = tx.getPaymentMethod();
 
-        walletService.credit(tx.getUser().getId(), tx.getAmount(), "CHAPA:" + txRef);
+        String paymentReference;
 
+        if (method == PaymentMethod.LINKS) {
+            paymentReference = "LINKS:" + txRef;
+        } else {
+            paymentReference = "CHAPA:" + txRef;
+        }
+
+        // Credit the wallet.
+        walletService.credit(
+                tx.getUser().getId(),
+                tx.getAmount(),
+                paymentReference
+        );
+
+        // Mark transaction successful.
         tx.setStatus(PaymentStatus.SUCCESS);
+
         paymentRepository.save(tx);
     }
-
-
 }

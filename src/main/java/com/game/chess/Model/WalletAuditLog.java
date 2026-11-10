@@ -13,7 +13,15 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @Entity
-@Table(name = "wallet_audit_log")
+@Table(
+        name = "wallet_audit_log",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_wallet_audit_type_reference",
+                        columnNames = {"type", "reference"}
+                )
+        }
+)
 public class WalletAuditLog {
 
     @Id

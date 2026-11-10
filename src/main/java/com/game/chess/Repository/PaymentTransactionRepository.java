@@ -11,11 +11,16 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface PaymentTransactionRepository extends JpaRepository<PaymentTransaction, Long> {
+public interface PaymentTransactionRepository
+        extends JpaRepository<PaymentTransaction, Long> {
 
     Optional<PaymentTransaction> findByTxRef(String txRef);
 
+    boolean existsByReceiptReference(String receiptReference);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from PaymentTransaction p where p.txRef = :txRef")
-    Optional<PaymentTransaction> findByTxRefForUpdate(@Param("txRef") String txRef);
+    Optional<PaymentTransaction> findByTxRefForUpdate(
+            @Param("txRef") String txRef
+    );
 }
