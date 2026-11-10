@@ -8,7 +8,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-// ManualDeposit.java
 @Data
 @NoArgsConstructor
 @Entity
@@ -26,15 +25,37 @@ public class ManualDeposit {
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal amount;
 
+    // Internal deposit reference
     @Column(name = "bank_reference")
-    private String bankReference; // Generated internally since user doesn't type it
+    private String bankReference;
 
+    // Uploaded receipt filename
     @Column(name = "receipt_file", nullable = false)
-    private String receiptFile; // The stored UUID filename
+    private String receiptFile;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private DepositStatus status = DepositStatus.PENDING;
+
+    // CBE or TELEBIRR
+    @Column(name = "payment_provider", length = 30)
+    private String paymentProvider;
+
+    // Actual reference returned by the bank
+    @Column(name = "external_reference", length = 150)
+    private String externalReference;
+
+    // NOT_CHECKED, VERIFIED, FAILED, REVIEW_REQUIRED
+    @Column(name = "verification_status",
+            nullable = false,
+            length = 30)
+    private String verificationStatus = "NOT_CHECKED";
+
+    @Column(name = "verification_message", length = 500)
+    private String verificationMessage;
+
+    @Column(name = "verified_at")
+    private LocalDateTime verifiedAt;
 
     @Column(name = "admin_note")
     private String adminNote;
@@ -43,7 +64,7 @@ public class ManualDeposit {
     private Long reviewedBy;
 
     @Version
-    private Long version; // Optimistic locking guard
+    private Long version;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
