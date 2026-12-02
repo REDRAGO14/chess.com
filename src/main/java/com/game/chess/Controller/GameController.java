@@ -1,15 +1,13 @@
 package com.game.chess.Controller;
 
-import com.game.chess.DTO.CreateGameRequest;
 import com.game.chess.DTO.GameResponse;
-import com.game.chess.DTO.JoinGameRequest;
-import com.game.chess.DTO.ResignGameRequest;
-import com.game.chess.DTO.StartGameRequest;
+import com.game.chess.Model.User;
 import com.game.chess.Service.GameService;
-import jakarta.validation.Valid;
+import com.game.chess.Service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -19,37 +17,39 @@ import org.springframework.web.bind.annotation.*;
 public class GameController {
 
     private final GameService gameService;
+    private final UserService userService;
+
+    private Long authenticatedUserId(User principal) {
+        return userService.findByUsername(principal.getUsername()).getId();
+    }
 
 
     @PostMapping
-    public ResponseEntity<GameResponse> createGame(@Valid @RequestBody CreateGameRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(gameService.createGame(request));
+    public ResponseEntity<GameResponse> createGame(@AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(gameService.createGame(authenticatedUserId(currentUser)));
     }
 
 
     @PostMapping("/{id}/join")
-    public ResponseEntity<GameResponse> joinGame(@PathVariable Long id,
-                                                 @Valid @RequestBody JoinGameRequest request) {
-        return ResponseEntity.ok(gameService.joinGame(id, request));
+    public ResponseEntity<GameResponse> joinGame(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(gameService.joinGame(id, authenticatedUserId(currentUser)));
     }
 
 
     @PostMapping("/{id}/start")
-    public ResponseEntity<GameResponse> startGame(@PathVariable Long id,
-                                                  @Valid @RequestBody StartGameRequest request) {
-        return ResponseEntity.ok(gameService.startGame(id, request));
+    public ResponseEntity<GameResponse> startGame(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(gameService.startGame(id, authenticatedUserId(currentUser)));
     }
 
 
     @PostMapping("/{id}/resign")
-    public ResponseEntity<GameResponse> resignGame(@PathVariable Long id,
-                                                   @Valid @RequestBody ResignGameRequest request) {
-        return ResponseEntity.ok(gameService.resignGame(id, request));
+    public ResponseEntity<GameResponse> resignGame(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(gameService.resignGame(id, authenticatedUserId(currentUser)));
     }
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<GameResponse> getGame(@PathVariable Long id) {
-        return ResponseEntity.ok(gameService.getGame(id));
+    public ResponseEntity<GameResponse> getGame(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(gameService.getGame(id, authenticatedUserId(currentUser)));
     }
 }

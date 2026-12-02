@@ -39,6 +39,10 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFound("user not found"));
     }
 
+    public User findByUsername(String username) {
+        return userRepository.findByUserName(username)
+                .orElseThrow(() -> new UserNotFound("user not found"));
+    }
     public void addUser(UserRequest userRequest) {
         User user = new User();
         updateFromUserRequest(user, userRequest);
@@ -87,5 +91,7 @@ public class UserService {
         );
 
     }
+
+
 }
 

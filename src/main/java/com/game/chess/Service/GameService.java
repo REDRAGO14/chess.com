@@ -2,13 +2,7 @@ package com.game.chess.Service;
 
 
 import com.game.chess.Config.ChessConstants;
-import com.game.chess.DTO.CreateGameRequest;
 import com.game.chess.DTO.GameResponse;
-import com.game.chess.DTO.JoinGameRequest;
-import com.game.chess.DTO.MoveRequest;
-import com.game.chess.DTO.MoveResponse;
-import com.game.chess.DTO.ResignGameRequest;
-import com.game.chess.DTO.StartGameRequest;
 import com.game.chess.Exception.GameNotFoundException;
 import com.game.chess.Exception.InvalidGameStateException;
 import com.game.chess.Exception.NotAGameParticipantException;
@@ -18,7 +12,6 @@ import com.game.chess.Model.GameStatus;
 import com.game.chess.Model.User;
 import com.game.chess.Repository.GameRepository;
 import com.game.chess.Repository.UserRepository;
-import io.jsonwebtoken.Claims;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,11 +25,9 @@ public class GameService {
 
     private final GameRepository gameRepository;
     private final UserRepository userRepository;
-    private final MoveService moveService;
-
 @Transactional
-    public GameResponse createGame(CreateGameRequest request) {
-        User creator = findUserOrThrow(request.getUserId());
+    public GameResponse createGame(Long userId) {
+        User creator = findUserOrThrow(userId);
     // Check if the user is already in a WAITING or ACTIVE game
     boolean isInGame = gameRepository.existsActiveGameForUser(
             creator.getId(),
@@ -55,7 +46,7 @@ public class GameService {
     }
 
     @Transactional
-    public GameResponse joinGame(Long gameId, JoinGameRequest request) {
+    public GameResponse joinGame(Long gameId, Long userId) {
         Game game = findGameOrThrow(gameId);
 
         if (game.getStatus() != GameStatus.WAITING) {
@@ -64,11 +55,11 @@ public class GameService {
         }
 
 
-        if (game.getWhiteplayer().getId().equals(request.getUserId())) {
+        if (game.getWhiteplayer().getId().equals(userId)) {
             throw new InvalidGameStateException("You are already in this game");
         }
 
-        User joiner = findUserOrThrow(request.getUserId());
+        User joiner = findUserOrThrow(userId);
         // Check if the user is already in a WAITING or ACTIVE game
         boolean isInGame = gameRepository.existsActiveGameForUser(
                 joiner.getId(),
@@ -85,11 +76,11 @@ public class GameService {
     }
 
     @Transactional
-    public GameResponse startGame(Long gameId, StartGameRequest request) {
+    public GameResponse startGame(Long gameId, Long userId) {
         Game game = findGameOrThrow(gameId);
 
 
-        if (!isParticipant(game, request.getUserId())) {
+        if (!isParticipant(game, userId)) {
             throw new NotAGameParticipantException("You are not a player in game " + gameId);
         }
 
@@ -108,10 +99,10 @@ public class GameService {
 
 
     @Transactional
-    public GameResponse resignGame(Long gameId, ResignGameRequest request) {
+    public GameResponse resignGame(Long gameId, Long userId) {
         Game game = findGameOrThrow(gameId);
 
-        if (!isParticipant(game, request.getUserId())) {
+        if (!isParticipant(game, userId)) {
             throw new NotAGameParticipantException("You are not a player in game " + gameId);
         }
         if (game.getStatus() != GameStatus.ACTIVE) {
@@ -125,15 +116,15 @@ public class GameService {
 
 
     @Transactional(readOnly = true)
-    public GameResponse getGame(Long gameId) {
-        return GameResponse.from(findGameOrThrow(gameId));
+    public GameResponse getGame(Long gameId, Long userId) {
+        Game game = findGameOrThrow(gameId);
+        if (!isParticipant(game, userId)) {
+            throw new NotAGameParticipantException("You are not a player in game " + gameId);
+        }
+        return GameResponse.from(game);
     }
 
 
-
-    public MoveResponse makeMove(MoveRequest request) {
-        return moveService.createMove(request);
-    }
 
     private Game findGameOrThrow(Long gameId) {
         return gameRepository.findById(gameId)

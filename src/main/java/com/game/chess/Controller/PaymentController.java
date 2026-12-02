@@ -6,6 +6,7 @@ import com.game.chess.DTO.PaymentStatusResponse;
 import com.game.chess.Model.User;
 import com.game.chess.Service.ChapaPaymentService;
 import com.game.chess.Service.LinksVerificationService;
+import com.game.chess.Service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,7 @@ public class PaymentController {
 
     private final ChapaPaymentService chapaService;
     private final LinksVerificationService linksVerificationService;
+    private final UserService userService;
 
 
 // CHAPA: INITIALIZE DEPOSIT
@@ -37,7 +39,7 @@ public class PaymentController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(chapaService.initializePayment(
-                        principal.getId(),
+                        userService.findByUsername(principal.getUsername()).getId(),
                         request.getAmount()
                 ));
     }
@@ -52,7 +54,7 @@ public class PaymentController {
             @PathVariable String txRef) {
 
         return ResponseEntity.ok(
-                chapaService.confirmPayment(txRef, principal.getId())
+                chapaService.confirmPayment(txRef, userService.findByUsername(principal.getUsername()).getId())
         );
     }
 

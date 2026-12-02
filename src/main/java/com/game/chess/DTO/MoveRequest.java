@@ -11,9 +11,6 @@ public class MoveRequest {
     @NotNull(message = "gameId is required")
     private Long gameId;
 
-    @NotNull(message = "playerId is required")
-    private Long playerId;
-
     @NotBlank(message = "fromSquare is required")
     @Pattern(regexp = "^[a-h][1-8]$", message = "fromSquare must look like 'e2'")
     private String fromSquare;

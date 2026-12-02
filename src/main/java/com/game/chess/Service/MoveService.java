@@ -40,12 +40,13 @@ public class MoveService {
     private final MoveHistoryService moveHistoryService;
 
     @Transactional
-    public MoveResponse createMove(MoveRequest request) {
+    public MoveResponse createMove(Long userId, MoveRequest request) {
 
         Game game = gameRepository.findById(request.getGameId())
                 .orElseThrow(() -> new GameNotFoundException("Game " + request.getGameId() + " not found"));
-        User player = userRepository.findById(request.getPlayerId())
-                .orElseThrow(() -> new UserNotFound("Player " + request.getPlayerId() + " not found"));
+
+        User player = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFound("Player " + userId + " not found"));
 
         if (game.getStatus() != GameStatus.ACTIVE) {
             throw new InvalidGameStateException("Game is not active (status: " + game.getStatus() + ")");
@@ -60,9 +61,9 @@ public class MoveService {
         // --- CLOCK & TIMEOUT CHECK BEFORE MOVING ---
         LocalDateTime now = LocalDateTime.now();
         if (game.getLastMoveAt() != null) {
-            long elapsedSeconds = Duration.between(game.getLastMoveAt(), now).getSeconds(); // safe fallback
+            long elapsedSeconds = Duration.between(game.getLastMoveAt(), now).getSeconds();
 
-            if (whiteToMoveCheck(game)) { // If it was white's turn prior
+            if (whiteToMoveCheck(game)) {
                 long newTime = game.getWhiteTimeRemaining() - elapsedSeconds;
                 if (newTime <= 0) {
                     game.setWhiteTimeRemaining(0L);
@@ -117,7 +118,6 @@ public class MoveService {
             game.setStatus(GameStatus.FINISHED);
         }
 
-        // Update last move timestamp for the next turn
         game.setLastMoveAt(now);
 
         GameMove move = new GameMove();
@@ -141,12 +141,26 @@ public class MoveService {
         return tempBoard.getSideToMove() == Side.WHITE;
     }
 
-    @Transactional(readOnly = true)
-    public List<MoveResponse> getMovesForGame(Long gameId) {
+    private List<MoveResponse> loadMovesForGame(Long gameId) {
         return moveRepository.findByGameIdOrderByMoveNumberAsc(gameId)
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public List<MoveResponse> getMovesForGame(Long gameId, Long userId, boolean admin) {
+        if (admin) {
+            return loadMovesForGame(gameId);
+        }
+        Game game = gameRepository.findById(gameId)
+                .orElseThrow(() -> new GameNotFoundException("Game " + gameId + " not found"));
+        boolean participant = game.getWhiteplayer().getId().equals(userId)
+                || (game.getBlackplayer() != null && game.getBlackplayer().getId().equals(userId));
+        if (!participant) {
+            throw new NotAGameParticipantException("You are not a player in game " + gameId);
+        }
+        return loadMovesForGame(gameId);
     }
 
     private Square parseSquare(String text) {

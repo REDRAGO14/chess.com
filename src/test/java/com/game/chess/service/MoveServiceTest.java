@@ -69,10 +69,9 @@ class MoveServiceTest {
         return g;
     }
 
-    private MoveRequest req(long playerId, String from, String to) {
+    private MoveRequest req(String from, String to) {
         MoveRequest r = new MoveRequest();
         r.setGameId(10L);
-        r.setPlayerId(playerId);
         r.setFromSquare(from);
         r.setToSquare(to);
         return r;
@@ -88,7 +87,7 @@ class MoveServiceTest {
         Game game = activeGame();
         stubLookups(game, game.getWhiteplayer());
 
-        MoveResponse res = moveService.createMove(req(1L, "e2", "e4"));
+        MoveResponse res = moveService.createMove(1L, req("e2", "e4"));
 
         assertEquals("WHITE_PAWN", res.pieceMoved());
         assertNull(res.capturedPiece());
@@ -104,7 +103,7 @@ class MoveServiceTest {
         Game game = activeGame();
         stubLookups(game, game.getBlackplayer());
 
-        assertThrows(NotYourTurnException.class, () -> moveService.createMove(req(2L, "e7", "e5")));
+        assertThrows(NotYourTurnException.class, () -> moveService.createMove(2L, req("e7", "e5")));
     }
 
     @Test
@@ -113,14 +112,14 @@ class MoveServiceTest {
         stubLookups(game, game.getWhiteplayer());
 
         // Trying to move a Rook diagonally (a1 to b2) is universally illegal in chess
-        assertThrows(InvalidMoveException.class, () -> moveService.createMove(req(1L, "a1", "b2")));
+        assertThrows(InvalidMoveException.class, () -> moveService.createMove(1L, req("a1", "b2")));
     }
     @Test
     void movingFromAnEmptySquareIsRejected() {
         Game game = activeGame();
         stubLookups(game, game.getWhiteplayer());
 
-        assertThrows(InvalidMoveException.class, () -> moveService.createMove(req(1L, "e4", "e5")));
+        assertThrows(InvalidMoveException.class, () -> moveService.createMove(1L, req("e4", "e5")));
     }
 
     @Test
@@ -129,7 +128,7 @@ class MoveServiceTest {
         game.setStatus(GameStatus.FINISHED);
         stubLookups(game, game.getWhiteplayer());
 
-        assertThrows(InvalidGameStateException.class, () -> moveService.createMove(req(1L, "e2", "e4")));
+        assertThrows(InvalidGameStateException.class, () -> moveService.createMove(1L, req("e2", "e4")));
     }
 
     @Test
@@ -137,7 +136,7 @@ class MoveServiceTest {
         Game game = activeGame();
         stubLookups(game, user(99L, "stranger"));
 
-        assertThrows(NotAGameParticipantException.class, () -> moveService.createMove(req(99L, "e2", "e4")));
+        assertThrows(NotAGameParticipantException.class, () -> moveService.createMove(99L, req("e2", "e4")));
     }
 
     @Test
@@ -147,7 +146,7 @@ class MoveServiceTest {
         stubLookups(game, game.getBlackplayer());
         when(moveRepository.countByGameId(10L)).thenReturn(3);
 
-        moveService.createMove(req(2L, "d8", "h4"));
+        moveService.createMove(2L, req("d8", "h4"));
 
         assertEquals(GameStatus.FINISHED, game.getStatus());
     }
