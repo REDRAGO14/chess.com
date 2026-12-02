@@ -124,7 +124,7 @@ public class ChapaPaymentService {
             tx.setStatus(PaymentStatus.FAILED);
             paymentRepository.save(tx);
 
-            throw new PaymentGatewayException("Could not start the payment with Chapa");
+            throw new PaymentGatewayException("Could not start the payment with Chapa please use the manual deposit service");
         }
     }
 
