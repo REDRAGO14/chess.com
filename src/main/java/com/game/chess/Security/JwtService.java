@@ -19,7 +19,7 @@ public class JwtService {
 
     private final SecretKey secretKey;
 
-    private final long expirationTime = 24 * 60 * 60 * 1000;   // 24 hours
+    private final long expirationTime = 15 * 60 * 1000;   // 15 minutes
 
     public JwtService(@Value("${jwt.secret}") String secret) {
 

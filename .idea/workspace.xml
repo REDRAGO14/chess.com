@@ -4,61 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f751072-0c93-4969-bc69-6d570b3aded3" name="Changes" comment="chapa integration">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/CorsConfig.java" afterDir="false" />
+    <list default="true" id="6f751072-0c93-4969-bc69-6d570b3aded3" name="Changes" comment="fixed websocket working version with updated frontend and">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Requirements Gathering Interview and Survey Questions (4).md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AdminDepositController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AdminDepositController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/DepositController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/DepositController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/GameWebSocketController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/GameWebSocketController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/MoveController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/MoveController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/PaymentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/PaymentController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/WalletController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/WalletController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/CreateGameRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/CreateGameRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/JoinGameRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/JoinGameRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/MoveRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/MoveRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/ResignGameRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/ResignGameRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/StartGameRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/DTO/StartGameRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/WebSocketAuthInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/WebSocketAuthInterceptor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/ChapaPaymentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/ChapaPaymentService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/GameService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/GameService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MoveService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MoveService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/chess-test.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/chess-test.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/game/chess/service/MoveServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/game/chess/service/MoveServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/AdminDepositController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/AdminDepositController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/DepositController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/DepositController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/GameController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/GameController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/GameWebSocketController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/GameWebSocketController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/MoveController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/MoveController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/PaymentController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/PaymentController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/UserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/UserController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/WalletController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/WalletController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/CreateGameRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/CreateGameRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/JoinGameRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/JoinGameRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/MoveRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/MoveRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/ResignGameRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/ResignGameRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/StartGameRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/DTO/StartGameRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Security/SecurityConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Security/SecurityConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Security/WebSocketAuthInterceptor.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Security/WebSocketAuthInterceptor.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/ChapaPaymentService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/ChapaPaymentService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/GameService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/GameService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/MoveService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/MoveService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/UserService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/JwtService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Util/JWTUtil.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/static/chess-test.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/static/chess-test.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/com/game/chess/ChessApplicationTests.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/com/game/chess/ChesslibSmokeTest.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/com/game/chess/WalletConcurrencyTest.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/com/game/chess/service/MoveServiceTest.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -336,7 +288,31 @@
       <option name="project" value="LOCAL" />
       <updated>1793988416469</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="chapa integration">
+      <option name="closed" value="true" />
+      <created>1796217969125</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1796217969126</updated>
+    </task>
+    <task id="LOCAL-00020" summary="updated frontend">
+      <option name="closed" value="true" />
+      <created>1796217985233</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1796217985233</updated>
+    </task>
+    <task id="LOCAL-00021" summary="fixed websocket working version with updated frontend and">
+      <option name="closed" value="true" />
+      <created>1796218026230</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1796218026230</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -361,9 +337,11 @@
     <MESSAGE value="Merge remote-tracking branch 'origin/Biruk'&#10;&#10;# Conflicts:&#10;#&#9;src/main/java/com/game/chess/Service/MoveService.java" />
     <MESSAGE value="code that pass all test case" />
     <MESSAGE value="fully working code till week 3 day 4 task" />
-    <MESSAGE value="chapa integration" />
     <MESSAGE value="bank verification" />
-    <option name="LAST_COMMIT_MESSAGE" value="bank verification" />
+    <MESSAGE value="chapa integration" />
+    <MESSAGE value="updated frontend" />
+    <MESSAGE value="fixed websocket working version with updated frontend and" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed websocket working version with updated frontend and" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -15,209 +15,239 @@
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">♞</div><div><h1>Boardroom</h1><p>Multiplayer chess · backend test lab</p></div></div>
-      <div class="api-pill"><span class="dot" id="apiDot"></span><span id="apiLabel">API · localhost:8888</span></div>
-    </header>
-    <section class="grid">
-      <aside class="column left-col">
-        <section class="card">
-          <div class="card-head"><h2>Connection & identity</h2><span class="step">01 / AUTH</span></div>
-          <div class="field"><label for="apiBase">Backend base URL</label><input id="apiBase" class="input" value="http://localhost:8888" autocomplete="url"></div>
-          <div class="segmented"><button id="loginTab" class="active" type="button">Log in</button><button id="registerTab" type="button">Create account</button></div>
-          <form id="authForm">
-            <div class="field"><label for="username">Username</label><input id="username" class="input" required autocomplete="username" placeholder="Your username"></div>
-            <div class="field"><label for="password">Password</label><input id="password" class="input" type="password" required autocomplete="current-password" placeholder="Your password"></div>
-            <button class="btn primary wide" id="authSubmit" type="submit">Log in</button>
-          </form>
-          <p class="auth-note" id="authNote">JWT stays in this browser and is sent as a Bearer token.</p>
-          <div class="hidden" id="signedIn">
-            <hr class="divider"><div class="session-user"><span class="label">Authenticated as</span><span class="user-chip" id="signedInName"></span></div>
-            <button class="btn ghost wide" style="margin-top:12px" id="logoutBtn" type="button">Clear session</button>
-          </div>
-        </section>
-        <section class="card">
-          <div class="card-head"><h2>Game room</h2><span class="step">02 / ROOM</span></div>
-          <div class="game-controls">
-            <button class="btn primary wide auth-required" id="createGameBtn" type="button">＋ Create new game</button>
-            <div class="field" style="margin-bottom:0"><label for="gameId">Join or load by game ID</label><input id="gameId" class="input" inputmode="numeric" type="number" min="1" placeholder="e.g. 42"></div>
-            <div class="row"><button class="btn secondary auth-required" id="joinGameBtn" type="button">Join game</button><button class="btn ghost auth-required" id="loadGameBtn" type="button">Load state</button></div>
-            <button class="btn secondary auth-required" id="startGameBtn" type="button" disabled>Start game</button>
-            <p class="hint">Moves are sent over STOMP. The REST API remains the source of the current board state.</p>
-          </div>
-        </section>
-        <section class="card">
-          <div class="card-head"><h2>Live transport</h2><span class="step">03 / SOCKET</span></div>
-          <div class="session-user"><span class="label">STOMP / SockJS</span><span class="status-pill"><span class="dot" id="socketDot"></span><span id="socketLabel">Disconnected</span></span></div>
-          <div class="row" style="margin-top:14px"><button class="btn primary auth-required" id="connectBtn" type="button">Connect</button><button class="btn danger" id="disconnectBtn" type="button" disabled>Disconnect</button></div>
-          <p class="hint">Endpoint: <code>/ws-chess</code> · error feed: <code>/user/queue/errors</code></p>
-        </section>
-      </aside>
-      <section class="card board-card">
-        <div class="game-heading"><div><div class="eyebrow">Live game board</div><h2 id="roomTitle">No game selected</h2><div class="game-meta" id="gameMeta">Create a room or load an existing game to begin.</div></div><span class="status-pill" id="gameStatus"><span class="dot"></span><span>Waiting</span></span></div>
-        <div class="clocks"><div class="clock" id="whiteClock"><span class="clock-name">♔ &nbsp;White</span><span class="clock-time" id="whiteTime">05:00</span></div><div class="clock" id="blackClock"><span class="clock-name">♚ &nbsp;Black</span><span class="clock-time" id="blackTime">05:00</span></div></div>
-        <div class="hint" style="text-align:center;margin:-8px 0 12px">Local 5:00 clock preview · synchronized when the server includes clock values</div>
-        <div id="boardArea" class="empty"><div><div class="knight">♞</div><strong>Board is ready when you are</strong><span>Log in, then create or join a game room.</span></div></div>
-        <div class="board-foot"><span id="lastMove" class="last-move">Last move · —</span><span id="turnBadge" class="turn-badge">Waiting for game</span></div>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">♞</div><div><h1>Boardroom</h1><p>Multiplayer chess · backend test lab</p></div></div>
+    <div class="api-pill"><span class="dot" id="apiDot"></span><span id="apiLabel">API · localhost:8888</span></div>
+  </header>
+  <section class="grid">
+    <aside class="column left-col">
+      <section class="card">
+        <div class="card-head"><h2>Connection & identity</h2><span class="step">01 / AUTH</span></div>
+        <div class="field"><label for="apiBase">Backend base URL</label><input id="apiBase" class="input" value="http://localhost:8888" autocomplete="url"></div>
+        <div class="segmented"><button id="loginTab" class="active" type="button">Log in</button><button id="registerTab" type="button">Create account</button></div>
+        <form id="authForm">
+          <div class="field"><label for="username">Username</label><input id="username" class="input" required autocomplete="username" placeholder="Your username"></div>
+          <div class="field"><label for="password">Password</label><input id="password" class="input" type="password" required autocomplete="current-password" placeholder="Your password"></div>
+          <button class="btn primary wide" id="authSubmit" type="submit">Log in</button>
+        </form>
+        <p class="auth-note" id="authNote">JWT stays in this browser and is sent as a Bearer token.</p>
+        <div class="hidden" id="signedIn">
+          <hr class="divider"><div class="session-user"><span class="label">Authenticated as</span><span class="user-chip" id="signedInName"></span></div>
+          <button class="btn ghost wide" style="margin-top:12px" id="logoutBtn" type="button">Clear session</button>
+        </div>
       </section>
-      <aside class="column right-col">
-        <section class="card">
-          <div class="card-head"><h2>Event terminal</h2><span class="step">04 / EVENTS</span></div>
-          <div class="terminal" id="terminal" role="log" aria-live="polite"></div>
-          <div class="terminal-actions"><span id="eventCount">0 events</span><button class="btn ghost" id="clearLogBtn" type="button" style="padding:5px 9px;font-size:11px">Clear log</button></div>
-        </section>
-        <section class="card">
-          <div class="card-head"><h2>Move input</h2><span class="step">CLICK → CLICK</span></div>
-          <p class="hint" style="margin-top:0">Select a piece, then its destination square. Choose a promotion before sending a pawn to the last rank.</p>
-          <div class="field"><label for="promotion">Pawn promotion</label><select id="promotion" class="input"><option value="Q">Queen</option><option value="R">Rook</option><option value="B">Bishop</option><option value="N">Knight</option></select></div>
-          <div class="row"><button class="btn ghost" id="flipBtn" type="button">Flip board</button><button class="btn ghost" id="cancelSelectionBtn" type="button">Cancel selection</button></div>
-        </section>
-      </aside>
+      <section class="card">
+        <div class="card-head"><h2>Game room</h2><span class="step">02 / ROOM</span></div>
+        <div class="game-controls">
+          <button class="btn primary wide auth-required" id="createGameBtn" type="button">＋ Create new game</button>
+          <div class="field" style="margin-bottom:0"><label for="gameId">Join or load by game ID</label><input id="gameId" class="input" inputmode="numeric" type="number" min="1" placeholder="e.g. 42"></div>
+          <div class="row"><button class="btn secondary auth-required" id="joinGameBtn" type="button">Join game</button><button class="btn ghost auth-required" id="loadGameBtn" type="button">Load state</button></div>
+          <button class="btn secondary auth-required" id="startGameBtn" type="button" disabled>Start game</button>
+          <p class="hint">Moves are sent over STOMP. The REST API remains the source of the current board state.</p>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Live transport</h2><span class="step">03 / SOCKET</span></div>
+        <div class="session-user"><span class="label">STOMP / SockJS</span><span class="status-pill"><span class="dot" id="socketDot"></span><span id="socketLabel">Disconnected</span></span></div>
+        <div class="row" style="margin-top:14px"><button class="btn primary auth-required" id="connectBtn" type="button">Connect</button><button class="btn danger" id="disconnectBtn" type="button" disabled>Disconnect</button></div>
+        <p class="hint">Endpoint: <code>/ws-chess</code> · error feed: <code>/user/queue/errors</code></p>
+      </section>
+    </aside>
+    <section class="card board-card">
+      <div class="game-heading"><div><div class="eyebrow">Live game board</div><h2 id="roomTitle">No game selected</h2><div class="game-meta" id="gameMeta">Create a room or load an existing game to begin.</div></div><span class="status-pill" id="gameStatus"><span class="dot"></span><span>Waiting</span></span></div>
+      <div class="clocks"><div class="clock" id="whiteClock"><span class="clock-name">♔ &nbsp;White</span><span class="clock-time" id="whiteTime">05:00</span></div><div class="clock" id="blackClock"><span class="clock-name">♚ &nbsp;Black</span><span class="clock-time" id="blackTime">05:00</span></div></div>
+      <div class="hint" style="text-align:center;margin:-8px 0 12px">Local 5:00 clock preview · synchronized when the server includes clock values</div>
+      <div id="boardArea" class="empty"><div><div class="knight">♞</div><strong>Board is ready when you are</strong><span>Log in, then create or join a game room.</span></div></div>
+      <div class="board-foot"><span id="lastMove" class="last-move">Last move · —</span><span id="turnBadge" class="turn-badge">Waiting for game</span></div>
     </section>
-  </main>
-  <div class="toast" id="toast" role="status"></div>
+    <aside class="column right-col">
+      <section class="card">
+        <div class="card-head"><h2>Event terminal</h2><span class="step">04 / EVENTS</span></div>
+        <div class="terminal" id="terminal" role="log" aria-live="polite"></div>
+        <div class="terminal-actions"><span id="eventCount">0 events</span><button class="btn ghost" id="clearLogBtn" type="button" style="padding:5px 9px;font-size:11px">Clear log</button></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Move input</h2><span class="step">CLICK → CLICK</span></div>
+        <p class="hint" style="margin-top:0">Select a piece, then its destination square. Choose a promotion before sending a pawn to the last rank.</p>
+        <div class="field"><label for="promotion">Pawn promotion</label><select id="promotion" class="input"><option value="Q">Queen</option><option value="R">Rook</option><option value="B">Bishop</option><option value="N">Knight</option></select></div>
+        <div class="row"><button class="btn ghost" id="flipBtn" type="button">Flip board</button><button class="btn ghost" id="cancelSelectionBtn" type="button">Cancel selection</button></div>
+      </section>
+    </aside>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
 <script>
-(() => {
-  const startFen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const pieceGlyph = {k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟',K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
-  const $ = id => document.getElementById(id);
-  let token = localStorage.getItem('boardroom.jwt') || '';
-  let username = localStorage.getItem('boardroom.username') || '';
-  let authMode = 'login', stomp = null, gameSubscription = null, errorSubscription = null;
-  let gameId = null, fen = startFen, selected = null, flipped = false, lastSquares = [];
-  let whiteSeconds = 300, blackSeconds = 300, activeColor = null, clockRunning = false, clockInterval = null, eventTotal = 0, toastTimer = null;
+  (() => {
+    const startFen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    const pieceGlyph = {k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟',K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
+    const $ = id => document.getElementById(id);
+    let token = localStorage.getItem('boardroom.jwt') || '';
+    let username = localStorage.getItem('boardroom.username') || '';
+    let authMode = 'login', stomp = null, gameSubscription = null, errorSubscription = null;
+    let gameId = null, fen = startFen, selected = null, flipped = false, lastSquares = [];
+    let whiteSeconds = 300, blackSeconds = 300, activeColor = null, clockRunning = false, clockInterval = null, eventTotal = 0, toastTimer = null;
 
-  function base() { return $('apiBase').value.trim().replace(/\/$/, ''); }
-  function log(message, kind='') {
-    const line = document.createElement('div'); line.className = `log-line ${kind}`;
-    const time = document.createElement('span'); time.className='time'; time.textContent = new Date().toLocaleTimeString();
-    const body = document.createElement('span'); body.textContent = message;
-    line.append(time, body); $('terminal').append(line); $('terminal').scrollTop=$('terminal').scrollHeight;
-    eventTotal++; $('eventCount').textContent = `${eventTotal} event${eventTotal===1?'':'s'}`;
-  }
-  function toast(message) { $('toast').textContent=message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500); }
-  async function api(path, options={}) {
-    const headers = new Headers(options.headers || {});
-    if (token) headers.set('Authorization', `Bearer ${token}`);
-    if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type','application/json');
-    const response = await fetch(`${base()}${path}`, {...options, headers});
-    const raw = await response.text(); let data = raw;
-    if (raw) { try { data=JSON.parse(raw); } catch {} }
-    if (!response.ok) {
-      const message = typeof data === 'string' ? data : (data.message || data.error || data.details || response.statusText);
-      throw new Error(`${response.status} ${message}`);
+    function base() { return $('apiBase').value.trim().replace(/\/$/, ''); }
+    function log(message, kind='') {
+      const line = document.createElement('div'); line.className = `log-line ${kind}`;
+      const time = document.createElement('span'); time.className='time'; time.textContent = new Date().toLocaleTimeString();
+      const body = document.createElement('span'); body.textContent = message;
+      line.append(time, body); $('terminal').append(line); $('terminal').scrollTop=$('terminal').scrollHeight;
+      eventTotal++; $('eventCount').textContent = `${eventTotal} event${eventTotal===1?'':'s'}`;
     }
-    return data;
-  }
-  function setAuthUI() {
-    const signed = !!token;
-    $('signedIn').classList.toggle('hidden',!signed);
-    $('signedInName').textContent=username || 'Authenticated';
-    document.querySelectorAll('.auth-required').forEach(el=>{ if (el.id !== 'disconnectBtn') el.disabled=!signed || (el.id==='startGameBtn' && !gameId); });
-    $('authForm').classList.toggle('hidden',signed);
-    $('authNote').classList.toggle('hidden',signed);
-  }
-  function setSocketState(state) {
-    $('socketLabel').textContent=state;
-    $('socketDot').className=`dot ${state==='Connected'?'ok':state==='Error'?'bad':''}`;
-    $('connectBtn').disabled=!token || state==='Connected' || state==='Connecting';
-    $('disconnectBtn').disabled=state!=='Connected';
-  }
-  async function authSubmit(event) {
-    event.preventDefault(); const name=$('username').value.trim(), password=$('password').value;
-    try {
-      if (authMode==='register') {
-        await api('/api/auth/register',{method:'POST',body:JSON.stringify({userName:name,email:`${name}@test.local`,password})});
-        log(`Account ${name} registered. Signing in…`,'event');
+    function toast(message) { $('toast').textContent=message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500); }
+    async function api(path, options={}) {
+      const headers = new Headers(options.headers || {});
+      if (token) headers.set('Authorization', `Bearer ${token}`);
+      if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type','application/json');
+      const response = await fetch(`${base()}${path}`, {...options, headers});
+      const raw = await response.text(); let data = raw;
+      if (raw) { try { data=JSON.parse(raw); } catch {} }
+      if (!response.ok) {
+        const message = typeof data === 'string' ? data : (data.message || data.error || data.details || response.statusText);
+        throw new Error(`${response.status} ${message}`);
       }
-      const result = await api('/api/auth/login',{method:'POST',body:JSON.stringify({username:name,password})});
-      token = typeof result==='string' ? result.replace(/^"|"$/g,'') : (result.token || result.jwt || result.accessToken || '');
-      if (!token) throw new Error('Login succeeded but no token was returned.');
-      username=name; localStorage.setItem('boardroom.jwt',token); localStorage.setItem('boardroom.username',username);
-      setAuthUI(); log(`Authenticated as ${username}.`,'event'); toast('Signed in successfully.');
-    } catch(error) { log(`Authentication failed: ${error.message}`,'error'); toast(error.message); }
-  }
-  function logout() { disconnect(true); token=''; username=''; localStorage.removeItem('boardroom.jwt');localStorage.removeItem('boardroom.username');setAuthUI();log('Local session cleared.'); }
-  function parseFen(value) {
-    const ranks=(value || startFen).split(' ')[0].split('/'); const squares=[];
-    if(ranks.length!==8) return Array.from({length:8},()=>Array(8).fill(''));
-    for(const rank of ranks){const row=[];for(const c of rank){if(/[1-8]/.test(c))for(let i=0;i<Number(c);i++)row.push('');else row.push(c);}squares.push(row.slice(0,8));}
-    return squares;
-  }
-  function renderBoard() {
-    const area=$('boardArea'); area.className='board-wrap'; area.replaceChildren(); const board=document.createElement('div');board.className='board';
-    const matrix=parseFen(fen); const files=flipped?['h','g','f','e','d','c','b','a']:['a','b','c','d','e','f','g','h'];
-    const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];
-    ranks.forEach((rank,row)=>files.forEach((file,col)=>{
-      const actualRow=8-rank, actualCol=file.charCodeAt(0)-97, squareName=`${file}${rank}`, piece=matrix[actualRow]?.[actualCol]||'';
-      const cell=document.createElement('button'); cell.type='button';cell.className=`square ${(actualRow+actualCol)%2===0?'light':'dark'}${selected===squareName?' selected':''}${lastSquares.includes(squareName)?' last':''}`;cell.setAttribute('aria-label',`${squareName}${piece?`, ${pieceGlyph[piece]}`:''}`);cell.title=squareName;
-      if((!flipped&&col===0)||(flipped&&col===7)||(row===7)){const coord=document.createElement('span');coord.className='coords';coord.textContent=(!flipped&&col===0)?rank:file;cell.append(coord);}
-      if(piece){const glyph=document.createElement('span');glyph.className=`piece ${piece===piece.toUpperCase()?'white':'black'}`;glyph.textContent=pieceGlyph[piece];cell.append(glyph);}
-      cell.addEventListener('click',()=>onSquareClick(squareName,piece));board.append(cell);
-    }));area.append(board);
-  }
-  function onSquareClick(square,piece) {
-    if(!gameId){toast('Create or load a game first.');return;}
-    if(!stomp?.connected){toast('Connect to STOMP before sending a move.');return;}
-    if(!selected){if(!piece){return;}selected=square;renderBoard();return;}
-    if(selected===square){selected=null;renderBoard();return;}
-    if(piece && ((piece===piece.toUpperCase())===(matrixSide(selected)==='w'))){selected=square;renderBoard();return;}
-    sendMove(selected,square);
-  }
-  function matrixSide(square){const piece=parseFen(fen)[8-Number(square[1])][square.charCodeAt(0)-97];return piece===piece?.toUpperCase()?'w':'b';}
-  function sendMove(from,to) {
-    const payload={gameId:Number(gameId),fromSquare:from,toSquare:to};
-    const rank=Number(to[1]);if(rank===1||rank===8)payload.promotion=$('promotion').value;
-    try{stomp.send(`/app/game/${gameId}/move`,{},JSON.stringify(payload));log(`Move sent · ${from} → ${to}${payload.promotion?` = ${payload.promotion}`:''}`,'sent');selected=null;renderBoard();}
-    catch(error){log(`Could not send move: ${error.message}`,'error');toast('Move could not be sent.');}
-  }
-  function setClocksFromGame(game) {
-    if(Number.isFinite(Number(game.whiteTimeRemaining)))whiteSeconds=Number(game.whiteTimeRemaining);
-    if(Number.isFinite(Number(game.blackTimeRemaining)))blackSeconds=Number(game.blackTimeRemaining);
-    const side=(game.fen||fen).split(' ')[1]; activeColor=side==='w'?'w':side==='b'?'b':null;
-    if(game.status==='ACTIVE')clockRunning=true;
-    updateClockUI();
-  }
-  function updateClockUI(){ $('whiteTime').textContent=formatClock(whiteSeconds);$('blackTime').textContent=formatClock(blackSeconds);$('whiteClock').classList.toggle('active',clockRunning&&activeColor==='w');$('blackClock').classList.toggle('active',clockRunning&&activeColor==='b'); }
-  function formatClock(seconds){seconds=Math.max(0,Math.floor(seconds));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
-  function startTicker(){if(clockInterval)return;clockInterval=setInterval(()=>{if(!clockRunning||!activeColor)return;if(activeColor==='w')whiteSeconds=Math.max(0,whiteSeconds-1);else blackSeconds=Math.max(0,blackSeconds-1);updateClockUI();},1000);}
-  async function loadGame(id=Number($('gameId').value)) {
-    if(!id){toast('Enter a game ID.');return;}
-    try{const game=await api(`/api/games/${id}`);gameId=game.id??id;$('gameId').value=gameId;fen=game.fen||startFen;selected=null;lastSquares=[];setClocksFromGame(game);renderBoard();
-      $('roomTitle').textContent=`Game #${gameId}`;$('gameMeta').textContent=`White · ${game.whitePlayerName||game.WhitePlayerName||'Player 1'}  /  Black · ${game.blackPlayerName||game.BlackPlayerName||'Waiting for player'}`;
-      const status=game.status||'UNKNOWN';$('gameStatus').lastElementChild.textContent=status;$('gameStatus').firstElementChild.className=`dot ${status==='ACTIVE'?'ok':''}`;$('turnBadge').textContent=status==='ACTIVE'?(activeColor==='w'?'White to move':'Black to move'):status;
-      $('startGameBtn').disabled=status!=='READY';log(`Loaded game #${gameId} · ${status}.`,'event');subscribeGame();
-    }catch(error){log(`Game load failed: ${error.message}`,'error');toast(error.message);}
-  }
-  function subscribeGame(){if(!stomp?.connected||!gameId)return;if(gameSubscription)gameSubscription.unsubscribe();gameSubscription=stomp.subscribe(`/topic/game/${gameId}`,async frame=>{
-    let move;try{move=JSON.parse(frame.body);}catch{log(`Broadcast · ${frame.body}`,'event');return;}
-    log(`Broadcast · move #${move.moveNumber??'?'} ${move.fromSquare||''} → ${move.toSquare||''}${move.san?` (${move.san})`:''}`,'event');
-    if(move.fromSquare&&move.toSquare)lastSquares=[move.fromSquare,move.toSquare];
-    if(move.fen)fen=move.fen;
-    if(Number.isFinite(Number(move.whiteTimeRemaining)))whiteSeconds=Number(move.whiteTimeRemaining);
-    if(Number.isFinite(Number(move.blackTimeRemaining)))blackSeconds=Number(move.blackTimeRemaining);
-    if(move.whiteTimeRemaining!==undefined||move.blackTimeRemaining!==undefined)log('Clock values synchronized from server.');
-    if(!move.fen){try{const game=await api(`/api/games/${gameId}`);fen=game.fen||fen;setClocksFromGame(game);$('gameStatus').lastElementChild.textContent=game.status||'ACTIVE';}catch(error){log(`State refresh failed: ${error.message}`,'error');}}
-    if(!move.fen)activeColor=(fen.split(' ')[1]==='b'?'b':'w');updateClockUI();renderBoard();$('lastMove').textContent=`Last move · ${move.san||`${move.fromSquare||'?'} → ${move.toSquare||'?'}`}`;$('turnBadge').textContent=activeColor==='w'?'White to move':'Black to move';
-  });log(`Subscribed · /topic/game/${gameId}`,'event');}
-  async function createGame(){try{const game=await api('/api/games',{method:'POST'});log(`Game created · #${game.id}.`,'event');await loadGame(game.id);toast(`Created game #${game.id}.`);}catch(error){log(`Create game failed: ${error.message}`,'error');toast(error.message);}}
-  async function joinGame(){const id=Number($('gameId').value);if(!id){toast('Enter a game ID to join.');return;}try{await api(`/api/games/${id}/join`,{method:'POST'});log(`Joined game #${id}.`,'event');await loadGame(id);toast(`Joined game #${id}.`);}catch(error){log(`Join game failed: ${error.message}`,'error');toast(error.message);}}
-  async function startGame(){if(!gameId)return;try{const game=await api(`/api/games/${gameId}/start`,{method:'POST'});log(`Game #${gameId} started.`,'event');await loadGame(gameId);}catch(error){log(`Start game failed: ${error.message}`,'error');toast(error.message);}}
-  function connect(){if(!token){toast('Log in before connecting.');return;}if(!window.SockJS||!window.Stomp){toast('SockJS/STOMP libraries did not load. Check network access.');return;}setSocketState('Connecting');log(`Connecting · ${base()}/ws-chess`);const socket=new SockJS(`${base()}/ws-chess`);stomp=Stomp.over(socket);stomp.debug=()=>{};stomp.connect({Authorization:`Bearer ${token}`},()=>{setSocketState('Connected');log('STOMP connected.','event');errorSubscription=stomp.subscribe('/user/queue/errors',frame=>{log(`Server error · ${frame.body}`,'error');toast('Server reported a WebSocket error.');});log('Subscribed · /user/queue/errors');if(gameId)subscribeGame();},error=>{setSocketState('Error');log(`STOMP connection error · ${typeof error==='string'?error:JSON.stringify(error)}`,'error');});}
-  function disconnect(silent=false){if(gameSubscription){gameSubscription.unsubscribe();gameSubscription=null;}if(errorSubscription){errorSubscription.unsubscribe();errorSubscription=null;}if(stomp){try{stomp.disconnect(()=>{});}catch{}stomp=null;}setSocketState('Disconnected');if(!silent)log('Disconnected from STOMP.');}
+      return data;
+    }
+    function setAuthUI() {
+      const signed = !!token;
+      $('signedIn').classList.toggle('hidden',!signed);
+      $('signedInName').textContent=username || 'Authenticated';
+      document.querySelectorAll('.auth-required').forEach(el=>{ if (el.id !== 'disconnectBtn') el.disabled=!signed || (el.id==='startGameBtn' && !gameId); });
+      $('authForm').classList.toggle('hidden',signed);
+      $('authNote').classList.toggle('hidden',signed);
+    }
+    function setSocketState(state) {
+      $('socketLabel').textContent=state;
+      $('socketDot').className=`dot ${state==='Connected'?'ok':state==='Error'?'bad':''}`;
+      $('connectBtn').disabled=!token || state==='Connected' || state==='Connecting';
+      $('disconnectBtn').disabled=state!=='Connected';
+    }
+    async function authSubmit(event) {
+      event.preventDefault(); const name=$('username').value.trim(), password=$('password').value;
+      try {
+        if (authMode==='register') {
+          await api('/api/auth/register',{method:'POST',body:JSON.stringify({userName:name,email:`${name}@test.local`,password})});
+          log(`Account ${name} registered. Signing in…`,'event');
+        }
+        const result = await api('/api/auth/login',{method:'POST',body:JSON.stringify({username:name,password})});
+        token = typeof result==='string' ? result.replace(/^"|"$/g,'') : (result.token || result.jwt || result.accessToken || '');
+        if (!token) throw new Error('Login succeeded but no token was returned.');
+        username=name; localStorage.setItem('boardroom.jwt',token); localStorage.setItem('boardroom.username',username);
+        setAuthUI(); log(`Authenticated as ${username}.`,'event'); toast('Signed in successfully.');
+      } catch(error) { log(`Authentication failed: ${error.message}`,'error'); toast(error.message); }
+    }
+    function logout() { disconnect(true); token=''; username=''; localStorage.removeItem('boardroom.jwt');localStorage.removeItem('boardroom.username');setAuthUI();log('Local session cleared.'); }
 
-  $('authForm').addEventListener('submit',authSubmit);
-  $('loginTab').addEventListener('click',()=>{authMode='login';$('loginTab').classList.add('active');$('registerTab').classList.remove('active');$('authSubmit').textContent='Log in';$('authNote').textContent='JWT stays in this browser and is sent as a Bearer token.';});
-  $('registerTab').addEventListener('click',()=>{authMode='register';$('registerTab').classList.add('active');$('loginTab').classList.remove('active');$('authSubmit').textContent='Create account & sign in';$('authNote').textContent='A test email address is generated from the username.';});
-  $('logoutBtn').addEventListener('click',logout);$('createGameBtn').addEventListener('click',createGame);$('joinGameBtn').addEventListener('click',joinGame);$('loadGameBtn').addEventListener('click',()=>loadGame());$('startGameBtn').addEventListener('click',startGame);
-  $('connectBtn').addEventListener('click',connect);$('disconnectBtn').addEventListener('click',()=>disconnect());$('clearLogBtn').addEventListener('click',()=>{$('terminal').replaceChildren();eventTotal=0;$('eventCount').textContent='0 events';});
-  $('flipBtn').addEventListener('click',()=>{flipped=!flipped;renderBoard();});$('cancelSelectionBtn').addEventListener('click',()=>{selected=null;renderBoard();});$('apiBase').addEventListener('change',()=>{$('apiLabel').textContent=`API · ${base().replace(/^https?:\/\//,'')}`;});
-  $('apiLabel').textContent=`API · ${base().replace(/^https?:\/\//,'')}`;
-  setAuthUI();setSocketState('Disconnected');startTicker();updateClockUI();renderBoard();
-  if(token){log(`Restored local session for ${username||'user'}.`,'event');}
-  log('Dashboard ready. Authenticate to create or join a room.');
-})();
+    function parseFen(value) {
+      const ranks = (value || startFen).split(' ')[0].split('/');
+      const squares = [];
+      if (ranks.length !== 8) return Array.from({length: 8}, () => Array(8).fill(''));
+      for (const rank of ranks) {
+        const row = [];
+        for (const c of rank) {
+          if (!isNaN(c)) {
+            const emptyCount = parseInt(c, 10);
+            for (let i = 0; i < emptyCount; i++) row.push('');
+          } else {
+            row.push(c);
+          }
+        }
+        squares.push(row.slice(0, 8));
+      }
+      return squares;
+    }
+
+    function renderBoard() {
+      const area=$('boardArea'); area.className='board-wrap'; area.replaceChildren(); const board=document.createElement('div');board.className='board';
+      const matrix=parseFen(fen); const files=flipped?['h','g','f','e','d','c','b','a']:['a','b','c','d','e','f','g','h'];
+      const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];
+      ranks.forEach((rank,row)=>files.forEach((file,col)=>{
+        const actualRow=8-rank, actualCol=file.charCodeAt(0)-97, squareName=`${file}${rank}`, piece=matrix[actualRow]?.[actualCol]||'';
+        const cell=document.createElement('button'); cell.type='button';cell.className=`square ${(actualRow+actualCol)%2===0?'light':'dark'}${selected===squareName?' selected':''}${lastSquares.includes(squareName)?' last':''}`;cell.setAttribute('aria-label',`${squareName}${piece?`, ${pieceGlyph[piece]}`:''}`);cell.title=squareName;
+        if((!flipped&&col===0)||(flipped&&col===7)||(row===7)){const coord=document.createElement('span');coord.className='coords';coord.textContent=(!flipped&&col===0)?rank:file;cell.append(coord);}
+        if(piece){const glyph=document.createElement('span');glyph.className=`piece ${piece===piece.toUpperCase()?'white':'black'}`;glyph.textContent=pieceGlyph[piece];cell.append(glyph);}
+        cell.addEventListener('click',()=>onSquareClick(squareName,piece));board.append(cell);
+      }));area.append(board);
+    }
+    function onSquareClick(square,piece) {
+      if(!gameId){toast('Create or load a game first.');return;}
+      if(!stomp?.connected){toast('Connect to STOMP before sending a move.');return;}
+      if(!selected){if(!piece){return;}selected=square;renderBoard();return;}
+      if(selected===square){selected=null;renderBoard();return;}
+      if(piece && ((piece===piece.toUpperCase())===(matrixSide(selected)==='w'))){selected=square;renderBoard();return;}
+      sendMove(selected,square);
+    }
+    function matrixSide(square){const piece=parseFen(fen)[8-Number(square[1])][square.charCodeAt(0)-97];return piece===piece?.toUpperCase()?'w':'b';}
+    function sendMove(from,to) {
+      const payload={gameId:Number(gameId),fromSquare:from,toSquare:to};
+      const rank=Number(to[1]);if(rank===1||rank===8)payload.promotion=$('promotion').value;
+      try{stomp.send(`/app/game/${gameId}/move`,{},JSON.stringify(payload));log(`Move sent · ${from} → ${to}${payload.promotion?` = ${payload.promotion}`:''}`,'sent');selected=null;renderBoard();}
+      catch(error){log(`Could not send move: ${error.message}`,'error');toast('Move could not be sent.');}
+    }
+    function setClocksFromGame(game) {
+      if(Number.isFinite(Number(game.whiteTimeRemaining)))whiteSeconds=Number(game.whiteTimeRemaining);
+      if(Number.isFinite(Number(game.blackTimeRemaining)))blackSeconds=Number(game.blackTimeRemaining);
+      const side=(game.fen||fen).split(' ')[1]; activeColor=side==='w'?'w':side==='b'?'b':null;
+      if(game.status==='ACTIVE')clockRunning=true;
+      else clockRunning=false;
+      updateClockUI();
+    }
+    function updateClockUI(){ $('whiteTime').textContent=formatClock(whiteSeconds);$('blackTime').textContent=formatClock(blackSeconds);$('whiteClock').classList.toggle('active',clockRunning&&activeColor==='w');$('blackClock').classList.toggle('active',clockRunning&&activeColor==='b'); }
+    function formatClock(seconds){seconds=Math.max(0,Math.floor(seconds));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
+    function startTicker(){if(clockInterval)return;clockInterval=setInterval(()=>{if(!clockRunning||!activeColor)return;if(activeColor==='w')whiteSeconds=Math.max(0,whiteSeconds-1);else blackSeconds=Math.max(0,blackSeconds-1);updateClockUI();},1000);}
+    async function loadGame(id=Number($('gameId').value)) {
+      if(!id){toast('Enter a game ID.');return;}
+      try{const game=await api(`/api/games/${id}`);gameId=game.id??id;$('gameId').value=gameId;fen=game.fen||startFen;selected=null;lastSquares=[];setClocksFromGame(game);renderBoard();
+        $('roomTitle').textContent=`Game #${gameId}`;$('gameMeta').textContent=`White · ${game.whitePlayerName||game.WhitePlayerName||'Player 1'}  /  Black · ${game.blackPlayerName||game.BlackPlayerName||'Waiting for player'}`;
+        const status=game.status||'UNKNOWN';$('gameStatus').lastElementChild.textContent=status;$('gameStatus').firstElementChild.className=`dot ${status==='ACTIVE'?'ok':''}`;$('turnBadge').textContent=status==='ACTIVE'?(activeColor==='w'?'White to move':'Black to move'):status;
+        $('startGameBtn').disabled=status!=='READY';log(`Loaded game #${gameId} · ${status}.`,'event');subscribeGame();
+      }catch(error){log(`Game load failed: ${error.message}`,'error');toast(error.message);}
+    }
+    function subscribeGame(){if(!stomp?.connected||!gameId)return;if(gameSubscription)gameSubscription.unsubscribe();gameSubscription=stomp.subscribe(`/topic/game/${gameId}`,async frame=>{
+      let move;try{move=JSON.parse(frame.body);}catch{log(`Broadcast · ${frame.body}`,'event');return;}
+      log(`Broadcast · move #${move.moveNumber??'?'} ${move.fromSquare||''} → ${move.toSquare||''}${move.san?` (${move.san})`:''}`,'event');
+      if(move.fromSquare&&move.toSquare)lastSquares=[move.fromSquare,move.toSquare];
+
+      // Refresh authoritative game state if FEN is omitted from move broadcast
+      if(!move.fen){
+        try{
+          const game=await api(`/api/games/${gameId}`);
+          fen=game.fen||fen;
+          setClocksFromGame(game);
+          const status=game.status||'ACTIVE';
+          $('gameStatus').lastElementChild.textContent=status;
+          $('gameStatus').firstElementChild.className=`dot ${status==='ACTIVE'?'ok':''}`;
+        }catch(error){log(`State refresh failed: ${error.message}`,'error');}
+      } else {
+        fen=move.fen;
+        if(Number.isFinite(Number(move.whiteTimeRemaining)))whiteSeconds=Number(move.whiteTimeRemaining);
+        if(Number.isFinite(Number(move.blackTimeRemaining)))blackSeconds=Number(move.blackTimeRemaining);
+        activeColor=(fen.split(' ')[1]==='b'?'b':'w');
+      }
+
+      updateClockUI();renderBoard();
+      $('lastMove').textContent=`Last move · ${move.san||`${move.fromSquare||'?'} → ${move.toSquare||'?'}`}`;
+      $('turnBadge').textContent=$('gameStatus').lastElementChild.textContent==='ACTIVE'?(activeColor==='w'?'White to move':'Black to move'):$('gameStatus').lastElementChild.textContent;
+    });log(`Subscribed · /topic/game/${gameId}`,'event');}
+    async function createGame(){try{const game=await api('/api/games',{method:'POST'});log(`Game created · #${game.id}.`,'event');await loadGame(game.id);toast(`Created game #${game.id}.`);}catch(error){log(`Create game failed: ${error.message}`,'error');toast(error.message);}}
+    async function joinGame(){const id=Number($('gameId').value);if(!id){toast('Enter a game ID to join.');return;}try{await api(`/api/games/${id}/join`,{method:'POST'});log(`Joined game #${id}.`,'event');await loadGame(id);toast(`Joined game #${id}.`);}catch(error){log(`Join game failed: ${error.message}`,'error');toast(error.message);}}
+    async function startGame(){if(!gameId)return;try{const game=await api(`/api/games/${gameId}/start`,{method:'POST'});log(`Game #${gameId} started.`,'event');await loadGame(gameId);}catch(error){log(`Start game failed: ${error.message}`,'error');toast(error.message);}}
+    function connect(){if(!token){toast('Log in before connecting.');return;}if(!window.SockJS||!window.Stomp){toast('SockJS/STOMP libraries did not load. Check network access.');return;}setSocketState('Connecting');log(`Connecting · ${base()}/ws-chess`);const socket=new SockJS(`${base()}/ws-chess`);stomp=Stomp.over(socket);stomp.debug=()=>{};stomp.connect({Authorization:`Bearer ${token}`},()=>{setSocketState('Connected');log('STOMP connected.','event');errorSubscription=stomp.subscribe('/user/queue/errors',frame=>{log(`Server error · ${frame.body}`,'error');toast('Server reported a WebSocket error.');});log('Subscribed · /user/queue/errors');if(gameId)subscribeGame();},error=>{setSocketState('Error');log(`STOMP connection error · ${typeof error==='string'?error:JSON.stringify(error)}`,'error');});}
+    function disconnect(silent=false){if(gameSubscription){gameSubscription.unsubscribe();gameSubscription=null;}if(errorSubscription){errorSubscription.unsubscribe();errorSubscription=null;}if(stomp){try{stomp.disconnect(()=>{});}catch{}stomp=null;}setSocketState('Disconnected');if(!silent)log('Disconnected from STOMP.');}
+
+    $('authForm').addEventListener('submit',authSubmit);
+    $('loginTab').addEventListener('click',()=>{authMode='login';$('loginTab').classList.add('active');$('registerTab').classList.remove('active');$('authSubmit').textContent='Log in';$('authNote').textContent='JWT stays in this browser and is sent as a Bearer token.';});
+    $('registerTab').addEventListener('click',()=>{authMode='register';$('registerTab').classList.add('active');$('loginTab').classList.remove('active');$('authSubmit').textContent='Create account & sign in';$('authNote').textContent='A test email address is generated from the username.';});
+    $('logoutBtn').addEventListener('click',logout);$('createGameBtn').addEventListener('click',createGame);$('joinGameBtn').addEventListener('click',joinGame);$('loadGameBtn').addEventListener('click',()=>loadGame());$('startGameBtn').addEventListener('click',startGame);
+    $('connectBtn').addEventListener('click',connect);$('disconnectBtn').addEventListener('click',()=>disconnect());$('clearLogBtn').addEventListener('click',()=>{$('terminal').replaceChildren();eventTotal=0;$('eventCount').textContent='0 events';});
+    $('flipBtn').addEventListener('click',()=>{flipped=!flipped;renderBoard();});$('cancelSelectionBtn').addEventListener('click',()=>{selected=null;renderBoard();});$('apiBase').addEventListener('change',()=>{$('apiLabel').textContent=`API · ${base().replace(/^https?:\/\//,'')}`;});
+    $('apiLabel').textContent=`API · ${base().replace(/^https?:\/\//,'')}`;
+    setAuthUI();setSocketState('Disconnected');startTicker();updateClockUI();renderBoard();
+    if(token){log(`Restored local session for ${username||'user'}.`,'event');}
+    log('Dashboard ready. Authenticate to create or join a room.');
+  })();
 </script>
 </body>
 </html>
