@@ -96,7 +96,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.MoveServiceTest.illegalPawnJumpIsRejected">
+  <component name="RunManager">
     <configuration name="MoveServiceTest.illegalPawnJumpIsRejected" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="chess" />
       <extension name="coverage">
@@ -137,6 +137,7 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.MoveServiceTest.illegalPawnJumpIsRejected" />
         <item itemvalue="JUnit.MoveServiceTest.illegalPawnJumpIsRejected" />
       </list>
     </recent_temporary>
