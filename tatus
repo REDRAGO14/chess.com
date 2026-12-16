@@ -1,0 +1,34 @@
+[33m29227b5[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m Merge branch 'Biruk'
+[33m8a36e59[m Implement Refresh Token Rotation
+[33m275a1e6[m add refresh token endpoint
+[33mbc858ae[m fixed websocket working version with updated frontend and
+[33m4be3ac7[m updated frontend
+[33me1411eb[m chapa integration
+[33me8c98cc[m Merge remote-tracking branch 'origin/master'
+[33m04106d0[m chapa integration
+[33mf60e97a[m Links.et integration
+[33m7c6c9df[m Links.et integration
+[33m8e62269[m bank verification
+[33m8029a35[m configured application.properties for receipt uploads pipeline
+[33m699adf6[m Merged Redragon to master
+[33m1698a02[m[33m ([m[1;31morigin/Redragon[m[33m, [m[1;32mRedragon[m[33m)[m feat(admin): implement AdminDepositService and AdminDepositController
+[33m192153e[m feat(security):protect admin endpoints
+[33ma29d20b[m feat(deposit): implement ManualDepositService and user DepositController
+[33m5c8a7e0[m feat(exception): add DepositNotFoundException and map to GlobalExceptionHandler
+[33m263adc2[m feat(upload): implement SecureUploadService with magic bytes and path traversal defense
+[33mc2bc82e[m feat(deposit): add ManualDepositRequest and ManualDepositResponse DTOs
+[33m32eea40[m feat(deposit): add ManualDeposit entity, DepositStatus enum, and repository
+[33m4d1d456[m created DepositStatus
+[33m9188f19[m chapa integration
+[33me5c59bb[m feat: add authentication and security filters
+[33md94afb7[m chore: add V3 migration for money and wallet tables
+[33m96629f1[m Merge branch 'Biruk'
+[33me202a80[m Merge branch 'Biruk'
+[33m68b52c9[m Merge branch 'Redragon'
+[33ma27f6d1[m implemented WalletConcurrencyTest
+[33m724a771[m implemented WalletConcurrencyTest
+[33m3b3cca3[m implemented StakeRetryService
+[33mfb113c2[m added OpenApi dependency
+[33m0873f61[m added OpenApiConfig
+[33m04dc1c4[m Merge branch 'Biruk' into Redragon
+[33ma694a97[m commit
