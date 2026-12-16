@@ -30,7 +30,7 @@ public class WalletService {
     public Wallet getOrCreateWallet(Long userId) {
 
         return walletRepository.findByUserId(userId).orElseGet(() -> {
-            User user = userRepository.findById(userId)
+            User user = userRepository.findByIdForUpdate(userId)
                     .orElseThrow(() -> new UserNotFound("User " + userId + " not found"));
             Wallet wallet = new Wallet();
             wallet.setUser(user);
@@ -62,8 +62,12 @@ public class WalletService {
     @Transactional
     public Wallet debit(Long userId, BigDecimal amount, TransactionType type, String reference) {
         checkAmount(amount);
-        Wallet wallet = walletRepository.findByUserId(userId)
+        Wallet wallet = walletRepository.findByUserIdForUpdate(userId)
                 .orElseThrow(() -> new WalletNotFoundException("No wallet for user " + userId));
+
+        if (auditRepository.existsByTypeAndReference(type, reference)) {
+            return wallet;
+        }
 
 
         if (wallet.getBalance().compareTo(amount) < 0) {

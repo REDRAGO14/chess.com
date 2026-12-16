@@ -34,7 +34,7 @@ public class MatchEscrowService {
     @Transactional
     public StakeResponse stakeForMatch(Long gameId, Long userId, BigDecimal amount) {
 
-        Game game = gameRepository.findById(gameId)
+        Game game = gameRepository.findByIdForUpdate(gameId)
                 .orElseThrow(() -> new GameNotFoundException("Game " + gameId + " not found"));
 
         boolean isWhite = game.getWhiteplayer().getId().equals(userId);
@@ -69,6 +69,37 @@ public class MatchEscrowService {
         return new StakeResponse(saved.getId(), gameId, amount, saved.getStatus(), wallet.getBalance());
 
 
+    }
+
+    /** Releases a completed match exactly once. A null winner refunds each player's stake. */
+    @Transactional
+    public void settleCompletedGame(Long gameId, Long winnerId) {
+        var escrows = escrowRepository.findByGameIdForUpdate(gameId);
+        if (escrows.isEmpty()) return;
+
+        if (winnerId == null) {
+            for (MatchEscrow escrow : escrows) {
+                if (escrow.getStatus() == EscrowStatus.LOCKED) {
+                    walletService.credit(escrow.getUser().getId(), escrow.getAmount(),
+                            "ESCROW:GAME:" + gameId + ":USER:" + escrow.getUser().getId());
+                    escrow.setStatus(EscrowStatus.REFUNDED);
+                }
+            }
+            escrowRepository.saveAll(escrows);
+            return;
+        }
+
+        BigDecimal payout = BigDecimal.ZERO;
+        for (MatchEscrow escrow : escrows) {
+            if (escrow.getStatus() == EscrowStatus.LOCKED) {
+                payout = payout.add(escrow.getAmount());
+                escrow.setStatus(EscrowStatus.SETTLED);
+            }
+        }
+        if (payout.signum() > 0) {
+            walletService.credit(winnerId, payout, "ESCROW:GAME:" + gameId + ":WINNER:" + winnerId);
+        }
+        escrowRepository.saveAll(escrows);
     }
 
 

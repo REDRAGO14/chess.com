@@ -1,6 +1,6 @@
 package com.game.chess.Controller;
 
-import com.game.chess.Model.ManualDeposit;
+import com.game.chess.DTO.ManualDepositAdminResponse;
 import com.game.chess.Model.User;
 import com.game.chess.Model.DepositStatus;
 import com.game.chess.Service.AdminDepositService;
@@ -26,10 +26,9 @@ public class AdminDepositController {
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<ManualDeposit>> listPendingDeposits(
+    public ResponseEntity<List<ManualDepositAdminResponse>> listPendingDeposits(
             @RequestParam(required = false, defaultValue = "PENDING_ADMIN_REVIEW") DepositStatus status) {
-        List<ManualDeposit> deposits = adminDepositService.getDepositsByStatus(status);
-        return ResponseEntity.ok(deposits);
+        return ResponseEntity.ok(adminDepositService.getDepositsByStatus(status));
     }
 
     @GetMapping("/{id}/receipt")
@@ -44,21 +43,21 @@ public class AdminDepositController {
 
     @PostMapping("/{id}/approve")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ManualDeposit> approveDeposit(
+    public ResponseEntity<ManualDepositAdminResponse> approveDeposit(
             @PathVariable Long id,
             @AuthenticationPrincipal User admin) {
-        ManualDeposit updated = adminDepositService.approveDeposit(id, userService.findByUsername(admin.getUsername()).getId());
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(adminDepositService.approveDeposit(id,
+                userService.findByUsername(admin.getUsername()).getId()));
     }
 
     @PostMapping("/{id}/reject")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ManualDeposit> rejectDeposit(
+    public ResponseEntity<ManualDepositAdminResponse> rejectDeposit(
             @PathVariable Long id,
             @AuthenticationPrincipal User admin,
             @RequestBody(required = false) Map<String, String> payload) {
         String note = payload != null ? payload.getOrDefault("adminNote", "No reason provided") : "No reason provided";
-        ManualDeposit updated = adminDepositService.rejectDeposit(id, userService.findByUsername(admin.getUsername()).getId(), note);
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(adminDepositService.rejectDeposit(id,
+                userService.findByUsername(admin.getUsername()).getId(), note));
     }
 }

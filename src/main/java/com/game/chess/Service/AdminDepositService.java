@@ -1,6 +1,7 @@
 package com.game.chess.Service;
 
 import com.game.chess.Model.ManualDeposit;
+import com.game.chess.DTO.ManualDepositAdminResponse;
 import com.game.chess.Model.DepositStatus;
 import com.game.chess.Exception.DepositNotFoundException;
 import com.game.chess.Repository.ManualDepositRepository;
@@ -20,13 +21,15 @@ public class AdminDepositService {
     private final WalletService walletService;
     private final SecureUploadService uploadService;
 
-    public List<ManualDeposit> getDepositsByStatus(DepositStatus status) {
-        return depositRepository.findByStatus(status);
+    @Transactional(readOnly = true)
+    public List<ManualDepositAdminResponse> getDepositsByStatus(DepositStatus status) {
+        return depositRepository.findByStatus(status).stream()
+                .map(ManualDepositAdminResponse::from).toList();
     }
 
     @Transactional
-    public ManualDeposit approveDeposit(Long depositId, Long adminId) {
-        ManualDeposit deposit = depositRepository.findById(depositId)
+    public ManualDepositAdminResponse approveDeposit(Long depositId, Long adminId) {
+        ManualDeposit deposit = depositRepository.findByIdForUpdate(depositId)
                 .orElseThrow(() -> new DepositNotFoundException("Deposit " + depositId + " not found"));
 
         // State machine guard: Only deposits awaiting review can be approved
@@ -41,12 +44,12 @@ public class AdminDepositService {
         // Credit the user's wallet idempotently using a unique transaction reference
         walletService.credit(deposit.getUser().getId(), deposit.getAmount(), "DEPOSIT:" + deposit.getId());
 
-        return depositRepository.save(deposit);
+        return ManualDepositAdminResponse.from(depositRepository.save(deposit));
     }
 
     @Transactional
-    public ManualDeposit rejectDeposit(Long depositId, Long adminId, String adminNote) {
-        ManualDeposit deposit = depositRepository.findById(depositId)
+    public ManualDepositAdminResponse rejectDeposit(Long depositId, Long adminId, String adminNote) {
+        ManualDeposit deposit = depositRepository.findByIdForUpdate(depositId)
                 .orElseThrow(() -> new DepositNotFoundException("Deposit " + depositId + " not found"));
 
         if (deposit.getStatus() != DepositStatus.PENDING_ADMIN_REVIEW) {
@@ -58,7 +61,7 @@ public class AdminDepositService {
         deposit.setReviewedAt(LocalDateTime.now());
         deposit.setAdminNote(adminNote);
 
-        return depositRepository.save(deposit);
+        return ManualDepositAdminResponse.from(depositRepository.save(deposit));
     }
 
     public Resource getReceiptFile(Long depositId) {

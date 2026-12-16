@@ -2,7 +2,7 @@
 
 A real-time multiplayer chess platform built with **Spring Boot**, **MySQL**, **WebSocket/STOMP**, **JWT authentication**, wallet/escrow, and **Chapa payments**.
 
-> **Status:** Week 1 — Backend Foundation
+> **Status:** Spring Boot 4.1.1 / Java 25 backend with authentication, chess lifecycle, WebSocket play, wallet, escrow, and payment integrations.
 
 ## 🧭 Navigation
 
@@ -25,23 +25,15 @@ The current backend starts with a simple layered structure and will grow as new 
 
 ## ✨ Features
 
-### Current Foundation
-- User management
-- DTO-based requests and responses
-- Repository layer with JPA
-- Service layer
-- REST API foundation
+### Implemented
+- JWT login with 15-minute access tokens and rotating, revocable refresh tokens
+- Chess games, legal move validation, clocks, WebSocket/STOMP, and reconnect handling
+- Wallet ledger with idempotent credits/debits and match escrow settlement/refunds
+- Chapa payment verification and manual receipt deposits with admin review
+- Role-protected administrative APIs and Flyway-managed MySQL schema
 
 ### Planned
-- JWT authentication and authorization
-- Chess rules and move validation
-- Real-time multiplayer with WebSocket/STOMP
-- Matchmaking
-- Wallet and transactions
-- Escrow
-- Chapa payments
-- Manual receipt upload and admin verification
-- Docker deployment
+- Matchmaking and Docker deployment
 
 ## 🏗️ Architecture
 
@@ -105,7 +97,7 @@ These modules will be added when their corresponding features are implemented.
 
 | Technology | Purpose |
 |---|---|
-| Java 17+ | Backend |
+| Java 25 | Backend |
 | Spring Boot | Backend framework |
 | Spring Security + JWT | Authentication |
 | Spring Data JPA | Database access |
@@ -129,7 +121,7 @@ Game
 Move History
 ```
 
-Later, wallet, transaction, escrow, payment, and admin records will be added.
+Wallet, transaction, escrow, payment, and admin records are part of the current backend.
 
 ## 🗺️ Roadmap
 
@@ -173,7 +165,7 @@ Later, wallet, transaction, escrow, payment, and admin records will be added.
 
 ### Requirements
 
-- Java 17+
+- Java 25
 - Maven
 - MySQL
 - Git
@@ -191,17 +183,25 @@ cd chess-platform
 Create the database:
 
 ```sql
-CREATE DATABASE chess_platform;
+CREATE DATABASE chess;
 ```
 
-Configure local application properties:
+Set these environment variables before starting the application using your shell or IDE run configuration. Spring Boot does not load `.env` files by default. Keep real values out of source control:
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/chess_platform
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
-spring.jpa.hibernate.ddl-auto=update
+```text
+DB_USERNAME=your_mysql_username
+DB_PASSWORD=your_mysql_password
+JWT_SECRET=<at least 64 random characters>
+CHAPA_SECRET_KEY=<Chapa secret key>
+CHAPA_WEBHOOK_SECRET=<webhook signing secret>
+CHAPA_CALLBACK_URL=https://your-public-host/api/payments/callback
+CHAPA_RETURN_URL=https://your-frontend-host/wallet
+LINKS_ET_API_KEY=<Links.et API key, if enabled>
 ```
+
+Flyway manages the schema and Hibernate validates it on startup. Back up an existing database before its first startup with the newer migrations. Generate `JWT_SECRET` with a cryptographically secure random generator.
+
+For local development only, set `SPRING_PROFILES_ACTIVE=dev` to enable the mock Links.et integration and bank-verification demo endpoint. Leave this profile disabled in production.
 
 > Never commit passwords, JWT secrets, API keys, or payment credentials.
 

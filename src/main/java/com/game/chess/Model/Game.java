@@ -43,7 +43,9 @@ public class Game {
     private String fen = ChessConstants.STRING_FEN;
 
     // Remaining time for each player in seconds (e.g., 300 seconds = 5 minutes)
+    @Column(nullable = false)
     private Long whiteTimeRemaining = 300L;
+    @Column(nullable = false)
     private Long blackTimeRemaining = 300L;
 
     // Timestamp of when the last move was made or game started

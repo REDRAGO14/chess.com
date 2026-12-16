@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.time.LocalDateTime;
 
 
 @Service
@@ -25,9 +26,11 @@ public class GameService {
 
     private final GameRepository gameRepository;
     private final UserRepository userRepository;
+    private final MatchEscrowService matchEscrowService;
 @Transactional
     public GameResponse createGame(Long userId) {
-        User creator = findUserOrThrow(userId);
+        User creator = userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> new UserNotFound("User " + userId + " not found"));
     // Check if the user is already in a WAITING or ACTIVE game
     boolean isInGame = gameRepository.existsActiveGameForUser(
             creator.getId(),
@@ -47,7 +50,7 @@ public class GameService {
 
     @Transactional
     public GameResponse joinGame(Long gameId, Long userId) {
-        Game game = findGameOrThrow(gameId);
+        Game game = findGameForUpdateOrThrow(gameId);
 
         if (game.getStatus() != GameStatus.WAITING) {
             throw new InvalidGameStateException(
@@ -59,7 +62,8 @@ public class GameService {
             throw new InvalidGameStateException("You are already in this game");
         }
 
-        User joiner = findUserOrThrow(userId);
+        User joiner = userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> new UserNotFound("User " + userId + " not found"));
         // Check if the user is already in a WAITING or ACTIVE game
         boolean isInGame = gameRepository.existsActiveGameForUser(
                 joiner.getId(),
@@ -77,7 +81,7 @@ public class GameService {
 
     @Transactional
     public GameResponse startGame(Long gameId, Long userId) {
-        Game game = findGameOrThrow(gameId);
+        Game game = findGameForUpdateOrThrow(gameId);
 
 
         if (!isParticipant(game, userId)) {
@@ -94,13 +98,14 @@ public class GameService {
         }
 
         game.setStatus(GameStatus.ACTIVE);
+        game.setLastMoveAt(LocalDateTime.now());
         return GameResponse.from(gameRepository.save(game));
     }
 
 
     @Transactional
     public GameResponse resignGame(Long gameId, Long userId) {
-        Game game = findGameOrThrow(gameId);
+        Game game = findGameForUpdateOrThrow(gameId);
 
         if (!isParticipant(game, userId)) {
             throw new NotAGameParticipantException("You are not a player in game " + gameId);
@@ -111,6 +116,23 @@ public class GameService {
         }
 
         game.setStatus(GameStatus.FINISHED);
+        Long winnerId = game.getWhiteplayer().getId().equals(userId)
+                ? game.getBlackplayer().getId() : game.getWhiteplayer().getId();
+        matchEscrowService.settleCompletedGame(gameId, winnerId);
+        return GameResponse.from(gameRepository.save(game));
+    }
+
+    @Transactional
+    public GameResponse cancelGame(Long gameId, Long userId) {
+        Game game = findGameForUpdateOrThrow(gameId);
+        if (!isParticipant(game, userId)) {
+            throw new NotAGameParticipantException("You are not a player in game " + gameId);
+        }
+        if (game.getStatus() != GameStatus.WAITING && game.getStatus() != GameStatus.READY) {
+            throw new InvalidGameStateException("Only a waiting or ready game can be cancelled");
+        }
+        game.setStatus(GameStatus.FINISHED);
+        matchEscrowService.settleCompletedGame(gameId, null);
         return GameResponse.from(gameRepository.save(game));
     }
 
@@ -128,6 +150,11 @@ public class GameService {
 
     private Game findGameOrThrow(Long gameId) {
         return gameRepository.findById(gameId)
+                .orElseThrow(() -> new GameNotFoundException("Game " + gameId + " not found"));
+    }
+
+    private Game findGameForUpdateOrThrow(Long gameId) {
+        return gameRepository.findByIdForUpdate(gameId)
                 .orElseThrow(() -> new GameNotFoundException("Game " + gameId + " not found"));
     }
 

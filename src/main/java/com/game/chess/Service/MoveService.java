@@ -38,11 +38,12 @@ public class MoveService {
     private final UserRepository userRepository;
     private final GameRepository gameRepository;
     private final MoveHistoryService moveHistoryService;
+    private final MatchEscrowService matchEscrowService;
 
-    @Transactional
+    @Transactional(noRollbackFor = InvalidMoveException.class)
     public MoveResponse createMove(Long userId, MoveRequest request) {
 
-        Game game = gameRepository.findById(request.getGameId())
+        Game game = gameRepository.findByIdForUpdate(request.getGameId())
                 .orElseThrow(() -> new GameNotFoundException("Game " + request.getGameId() + " not found"));
 
         User player = userRepository.findById(userId)
@@ -58,8 +59,11 @@ public class MoveService {
             throw new NotAGameParticipantException("You are not a player in game " + game.getId());
         }
 
-        // --- CLOCK & TIMEOUT CHECK BEFORE MOVING ---
+        // Check the running clock before validating the move. Do not persist the
+        // deduction for an illegal move.
         LocalDateTime now = LocalDateTime.now();
+        Long remainingAfterElapsed = null;
+        boolean timedOutWhite = false;
         if (game.getLastMoveAt() != null) {
             long elapsedSeconds = Duration.between(game.getLastMoveAt(), now).getSeconds();
 
@@ -69,18 +73,21 @@ public class MoveService {
                     game.setWhiteTimeRemaining(0L);
                     game.setStatus(GameStatus.FINISHED);
                     gameRepository.save(game);
+                    matchEscrowService.settleCompletedGame(game.getId(), game.getBlackplayer().getId());
                     throw new InvalidMoveException("White ran out of time! Black wins.");
                 }
-                game.setWhiteTimeRemaining(newTime);
+                remainingAfterElapsed = newTime;
+                timedOutWhite = true;
             } else {
                 long newTime = game.getBlackTimeRemaining() - elapsedSeconds;
                 if (newTime <= 0) {
                     game.setBlackTimeRemaining(0L);
                     game.setStatus(GameStatus.FINISHED);
                     gameRepository.save(game);
+                    matchEscrowService.settleCompletedGame(game.getId(), game.getWhiteplayer().getId());
                     throw new InvalidMoveException("Black ran out of time! White wins.");
                 }
-                game.setBlackTimeRemaining(newTime);
+                remainingAfterElapsed = newTime;
             }
         }
 
@@ -104,6 +111,11 @@ public class MoveService {
             throw new InvalidMoveException("Illegal move: " + from + " to " + to);
         }
 
+        if (remainingAfterElapsed != null) {
+            if (timedOutWhite) game.setWhiteTimeRemaining(remainingAfterElapsed);
+            else game.setBlackTimeRemaining(remainingAfterElapsed);
+        }
+
         String sanNotation = moveHistoryService.toSan(game.getFen(), chessMove);
         Piece captured = board.getPiece(to);
         boolean pawnChangedFile = piece.getPieceType() == PieceType.PAWN && from.getFile() != to.getFile();
@@ -114,8 +126,13 @@ public class MoveService {
         board.doMove(chessMove);
         game.setFen(board.getFen());
 
-        if (board.isMated() || board.isDraw() || board.isStaleMate()) {
+        boolean checkmated = board.isMated();
+        boolean drawn = board.isDraw() || board.isStaleMate();
+        if (checkmated || drawn) {
             game.setStatus(GameStatus.FINISHED);
+            Long winnerId = drawn ? null : (board.getSideToMove() == Side.WHITE
+                    ? game.getBlackplayer().getId() : game.getWhiteplayer().getId());
+            matchEscrowService.settleCompletedGame(game.getId(), winnerId);
         }
 
         game.setLastMoveAt(now);

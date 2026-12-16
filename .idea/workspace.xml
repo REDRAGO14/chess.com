@@ -4,13 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f751072-0c93-4969-bc69-6d570b3aded3" name="Changes" comment="fixed websocket working version with updated frontend and">
+    <list default="true" id="6f751072-0c93-4969-bc69-6d570b3aded3" name="Changes" comment="Implement Refresh Token Rotation">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/JwtService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Util/JWTUtil.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/static/chess-test.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/static/chess-test.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AdminDepositController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/AdminDepositController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Controller/GameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/EscrowStatus.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/EscrowStatus.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Repository/GameRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Repository/GameRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Repository/MatchEscrowRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Repository/MatchEscrowRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/WebSocketAuthInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Security/WebSocketAuthInterceptor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/AdminDepositService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/AdminDepositService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/GameService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/GameService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MatchEscrowService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MatchEscrowService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MoveService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/MoveService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/WalletService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/game/chess/Service/WalletService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application-dev.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-dev.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/AdminDepositController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/AdminDepositController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/GameController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Controller/GameController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Model/EscrowStatus.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Model/EscrowStatus.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Model/Game.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Model/Game.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Model/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Model/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Repository/GameRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Repository/GameRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Repository/MatchEscrowRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Repository/MatchEscrowRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Repository/UserRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Repository/UserRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/AdminDepositService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/AdminDepositService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/MatchEscrowService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/MatchEscrowService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/game/chess/Service/WalletService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/game/chess/Service/WalletService.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -312,7 +336,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796218026230</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="add refresh token endpoint">
+      <option name="closed" value="true" />
+      <created>1796377269492</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1796377269493</updated>
+    </task>
+    <task id="LOCAL-00023" summary="Implement Refresh Token Rotation">
+      <option name="closed" value="true" />
+      <created>1796377324954</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1796377324954</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -341,17 +381,8 @@
     <MESSAGE value="chapa integration" />
     <MESSAGE value="updated frontend" />
     <MESSAGE value="fixed websocket working version with updated frontend and" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed websocket working version with updated frontend and" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/game/chess/Model/User.java</url>
-          <line>51</line>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="add refresh token endpoint" />
+    <MESSAGE value="Implement Refresh Token Rotation" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implement Refresh Token Rotation" />
   </component>
 </project>

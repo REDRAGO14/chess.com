@@ -46,7 +46,7 @@ public class WebSocketAuthInterceptor implements ChannelInterceptor {
 
             try {
                 if (!jwtTokenProvider.isTokenValid(token)) {
-                    log.error("JWT validation returned false for token: {}", token);
+                    log.warn("JWT validation rejected a WebSocket CONNECT token");
                     throw new BadCredentialsException("Invalid or expired JWT token");
                 }
 

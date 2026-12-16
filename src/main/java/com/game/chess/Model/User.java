@@ -24,6 +24,7 @@ public class User implements UserDetails {
     private String password;
     private String email;
 
+    @Column(nullable = false, length = 30)
     private String role = "USER";
     @CreationTimestamp
     private LocalDateTime createdAt;

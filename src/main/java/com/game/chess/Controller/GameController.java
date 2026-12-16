@@ -47,6 +47,11 @@ public class GameController {
         return ResponseEntity.ok(gameService.resignGame(id, authenticatedUserId(currentUser)));
     }
 
+    @PostMapping("/{id}/cancel")
+    public ResponseEntity<GameResponse> cancelGame(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(gameService.cancelGame(id, authenticatedUserId(currentUser)));
+    }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<GameResponse> getGame(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
